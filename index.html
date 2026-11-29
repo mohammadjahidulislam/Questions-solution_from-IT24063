@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Modelling Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700&display=swap">
+<style>
+:root{--bg:#070b16;--card:#0e1526;--ink:#e6edf7;--muted:#94a3b8;--red:#38bdf8;--gold:#a78bfa;--green:#34d399;--line:#1b2a4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg) linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.top{max-width:1100px;margin:0 auto;padding:28px 24px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.badge{display:inline-block;border:1px solid #7c6cf0;color:#8b7cf6;box-shadow:0 0 14px rgba(124,108,240,.25);padding:6px 14px;font:12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+h1{font:700 clamp(32px,6vw,54px)/1.1 "Playfair Display",Georgia,serif;margin:14px 0 6px;background:linear-gradient(90deg,#dbeafe,#38d5f0 40%,#3b9cf6 70%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0}
+.side{text-align:right;color:var(--muted);font-size:14px;line-height:1.7}.side b{color:#fff;font-size:15px}.side em{color:var(--red);font-style:normal}
+.t1{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.35);overflow-x:auto}
+.t1 .in{max-width:1100px;margin:0 auto;padding:0 12px;display:flex}
+.t1 button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:16px 18px;font:15px "JetBrains Mono",monospace;cursor:pointer;white-space:nowrap}
+.t1 button sup{color:#2f4a7a;font-size:10px;margin-left:3px}
+.t1 button[aria-current="true"]{color:var(--red);border-bottom-color:var(--red)}
+.main{max-width:1100px;margin:0 auto;padding:28px 24px 56px}
+.hero{position:relative;overflow:hidden;border:1px solid #24407a;border-radius:8px;padding:32px 36px;background:linear-gradient(110deg,#0f1626 20%,#1b3a7a)}
+.hero h2{font:700 30px/1.2 "Playfair Display",Georgia,serif;margin:0 0 8px}.hero p{margin:0;color:#a9b8d0;max-width:46ch}
+.hero .g{position:absolute;right:28px;top:50%;transform:translateY(-50%);font:700 clamp(48px,10vw,96px) "JetBrains Mono",monospace;color:rgba(56,189,248,.2);white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.pill{border:1px solid;border-radius:99px;padding:5px 16px;font:13.5px "JetBrains Mono",monospace}
+.p0{color:#a78bfa;border-color:#5b4fb0;background:rgba(167,139,250,.07)}.p1{color:#38bdf8;border-color:#1e6a8f;background:rgba(56,189,248,.07)}.p2{color:#34d399;border-color:#1f7a5c;background:rgba(52,211,153,.07)}
+.t2{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.t2 button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);padding:12px 20px;font:15px "JetBrains Mono",monospace;cursor:pointer}
+.t2 button[aria-selected="true"]{color:var(--red);border-bottom-color:var(--red)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details{background:var(--card);border:1px solid #1d2a47;border-bottom-color:#24407a;border-radius:6px;margin-bottom:16px}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;font-size:17px;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"▼";color:var(--red);font-size:14px;transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+.body{padding:0 24px 22px;color:#c5d0e2}.body ul{padding-left:20px;margin:6px 0}.body li{margin:6px 0}
+.diagram{overflow-x:auto}svg.d{width:100%;min-width:430px;height:auto;display:block}
+svg .b{fill:#2a1a1e;stroke:var(--red);stroke-width:1.5}svg .m{fill:#132a1e;stroke:var(--green);stroke-width:1.5}
+svg .l{stroke:var(--ink);stroke-width:1.3;fill:none}svg .dash{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+svg .k{fill:var(--ink)}svg text{fill:var(--ink);font:12px Inter,system-ui,sans-serif}svg .s{font-size:10.5px;fill:var(--muted)}
+.cap{color:var(--muted);font-size:14px;margin:12px 0 0}
+@media(max-width:640px){.side{text-align:left}.hero{padding:24px}.hero .g{opacity:.5}}
+.slide{background:#fff;border-radius:6px;padding:10px;text-align:center}.slide img{max-width:100%;height:auto;display:inline-block}.body .cap{margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14.5px;margin:6px 0}th,td{border:1px solid #24407a;padding:8px 12px;text-align:left;vertical-align:top}th{background:#0f1a33;color:var(--red);font-weight:600}.body ol{padding-left:22px;margin:6px 0}.body .scroll{overflow-x:auto}
+.req{border-left:4px solid var(--gold);background:#0f1a33;padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:12px}.ex h4{color:var(--green);margin:18px 0 4px;font-size:16px}.ex p{margin:4px 0;color:#c5d0e2}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/></marker></defs></svg>
+<div class="top"><div><span class="badge">ICT 3107 · Software Engineering &amp; Project Management · MBSTU</span><h1>Software Modelling Studio</h1><p class="sub">Dept. of ICT · Mawlana Bhashani Science and Technology University</p></div>
+<div class="side"><b>Student</b><br>Md Jahidul Islam<br>ID: IT24018<br>Dept. of ICT, MBSTU</div></div>
+<div class="t1"><div class="in" id="nav" role="tablist"></div></div>
+<main class="main"><section class="hero" id="hero"></section><div class="pills" id="pills"></div><div class="t2" id="tabs" role="tablist"></div><div id="view"></div></main>
+
+<script>
+const D=[
+{id:"usecase",name:"Use case",
+ concept:{what:"A use case diagram shows what a system does from the outside: who uses it (actors) and what they want to achieve (use cases).",parts:["Actor: a person or system that interacts with the system","Use case: one goal the actor can reach, drawn as an ellipse","System boundary: the box that separates inside from outside","«include»: a step that is always part of another use case","«extend»: an optional or exceptional branch of a use case"],when:"Early, during requirements, to agree on scope with the customer."},
+ ref:{"proj": "Pathao", "title": "Pathao: requesting a ride", "items": ["Actors: the Rider (passenger) and the Driver.", "Use cases: Request ride, Accept ride, Pay for ride, Rate trip.", "Request ride «include» Set pickup and drop-off, because no ride can start without them.", "Cancel ride «extend» Request ride: it only happens sometimes."], "note": "Why this diagram: at the start of the project, it shows who uses the app and what each person wants to do."}},
+{id:"class",name:"Class",
+ concept:{what:"A class diagram shows the static structure: the classes, their attributes and operations, and how they are related.",parts:["Class box: name, attributes, operations","Association with multiplicity (1, 0..1, *)","Aggregation (hollow diamond): shared parts","Composition (filled diamond): parts that cannot be shared","Generalization (hollow triangle): inheritance","Interface: a contract several classes can fulfil"],when:"During design, to decide which classes exist and who knows whom."},
+ ref:{"proj": "Daraz", "title": "Daraz: shopping classes", "items": ["Customer places many Orders (1 to *).", "Order is made of OrderItems. It is a composition: an item belongs to one order only.", "Each OrderItem refers to one Product.", "Seller offers many Products."], "note": "Why this diagram: the online shop needs a clear structure of orders, items and products before it is coded."}},
+{id:"sequence",name:"Sequence",
+ concept:{what:"A sequence diagram shows how objects exchange messages over time to realise one use case.",parts:["Lifeline: a dashed vertical line for one object","Message: an arrow, read from top to bottom","Activation bar: when a method is running","opt / alt / loop: optional, alternative and repeated parts"],when:"To check that the class diagram really supports a use case."},
+ ref:{"proj": "bKash", "title": "bKash: Send money", "items": ["The app sends sendMoney(to, amount) to a transfer service.", "The service asks the sender’s wallet for its balance.", "Alt: if the balance is enough, debit the sender and credit the receiver. Otherwise, show an error.", "SMS or app notification goes to both people."], "note": "Why this diagram: money transfer is a strict order of messages, and the sequence diagram shows that order."}},
+{id:"state",name:"State",
+ concept:{what:"A state diagram shows the life of one object or system: the states it can be in and the events that move it from one to another.",parts:["State: rounded box, e.g. Pending","Start (black circle) and end (circle with ring)","Transition: arrow labelled trigger [guard] / action","entry / exit / do: behaviour inside a state"],when:"When an object behaves differently depending on its history, like a transaction, an order or a traffic light."},
+ ref:{"proj": "Foodpanda", "title": "Foodpanda: life of an Order", "items": ["Starts in Placed when the customer confirms.", "Placed to Accepted when the restaurant accepts.", "Accepted to Preparing, then OutForDelivery when a rider picks it up.", "Delivered is an end state. Cancelled is another end state, reached with cancel [before preparing]."], "note": "Why this diagram: an order behaves differently in each state, for example it can be cancelled early but not after delivery."}},
+{id:"activity",name:"Activity",
+ concept:{what:"An activity diagram models a process or algorithm as a flow of steps, with decisions and parallel branches.",parts:["Action: rounded box for one step","Decision (diamond) with [guards]","Fork and join (thick bar): parallel work","Swimlanes: who is responsible for each step"],when:"To describe a workflow, a business rule or an algorithm before coding it."},
+ ref:{"proj": "Shohoz", "title": "Shohoz: booking a bus ticket", "items": ["Search route and date, then choose a seat.", "Enter passenger details and pay.", "Decision: if payment succeeds, issue the ticket. If not, show an error.", "Fork: send the ticket by SMS and by email at the same time. Join, then finish."], "note": "Why this diagram: booking is a process with decisions and parallel steps, which is what activity diagrams are for."}},
+{id:"package",name:"Package",
+ concept:{what:"A package diagram groups classes into larger units and shows the dependencies between them.",parts:["Package: a folder-shaped box that groups elements","Dependency: dashed arrow, A depends on B","If B changes, A may be affected"],when:"To explain the architecture and keep the dependencies under control."},
+ ref:{"proj": "Chaldal", "title": "Chaldal: groups of the system", "items": ["Storefront: the app and website the customer sees.", "Order Services: cart, checkout and order tracking.", "Inventory: stock of products.", "Payment Gateway: an outside package. Storefront depends on Order Services, and Order Services depends on Inventory and Payment Gateway."], "note": "Why this diagram: it shows the big parts of the system and which part depends on which."}}
+];
+const META={
+usecase:{g:"UC",tag:"What the system does, seen from the user’s side: actors and their goals.",pills:["Type: Behavioural","Phase: Requirements","Shows: Actors & goals"]},
+class:{g:"A ◆— B",tag:"The static structure: classes, their members and how they are related.",pills:["Type: Structural","Phase: Design","Key: Association & multiplicity"]},
+sequence:{g:"A → B",tag:"How objects exchange messages over time to realise one use case.",pills:["Type: Interaction","Phase: Design","Fragments: opt · alt · loop"]},
+state:{g:"● → ○",tag:"The life of one object: its states and the events that change them.",pills:["Type: Behavioural","Phase: Design","Label: trigger [guard] / action"]},
+activity:{g:"◇",tag:"A process or algorithm as a flow of steps, decisions and parallel branches.",pills:["Type: Behavioural","Phase: Requirements & design","Strength: Concurrency"]},
+package:{g:"⌂ ⇢ ⌂",tag:"Groups of classes and the dependencies between those groups.",pills:["Type: Structural","Phase: Architecture","Key: Dependency arrows"]}};
+const ul=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const R=(x,y,w,h,t,c="b",r=6)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`+(t?`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle">${t}</text>`:"");
+const El=(x,y,rx,ry,t)=>`<ellipse class="b" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><text x="${x}" y="${y+4}" text-anchor="middle">${t}</text>`;
+const Ln=(a,b,c,d,dash,mk)=>`<line class="${dash?"dash":"l"}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"${mk?` marker-end="url(#${mk})"`:""}/>`;
+const Tx=(x,y,t,a="middle",s)=>`<text x="${x}" y="${y}" text-anchor="${a}"${s?' class="s"':""}>${t}</text>`;
+const Dot=(x,y,ring)=>ring?`<circle class="l" cx="${x}" cy="${y}" r="9"/><circle class="k" cx="${x}" cy="${y}" r="5"/>`:`<circle class="k" cx="${x}" cy="${y}" r="8"/>`;
+const Act=(x,y,n)=>`<circle class="l" cx="${x}" cy="${y}" r="9"/>`+Ln(x,y+9,x,y+36)+Ln(x-16,y+19,x+16,y+19)+Ln(x,y+36,x-14,y+54)+Ln(x,y+36,x+14,y+54)+Tx(x,y+70,n);
+const SV=(w,h,b)=>`<svg class="d" viewBox="0 0 ${w} ${h}" style="min-width:${Math.round(w*.8)}px" role="img">${b}</svg>`;
+const CB=(x,y,w,n,at,op)=>{const ha=at.length*16+10,ho=op.length*16+10;return R(x,y,w,26,"","b",0)+Tx(x+w/2,y+18,"<tspan font-weight=\"700\">"+n+"</tspan>")+R(x,y+26,w,ha,"","b",0)+at.map((t,i)=>Tx(x+8,y+26+18+i*16,t,"start")).join("")+R(x,y+26+ha,w,ho,"","b",0)+op.map((t,i)=>Tx(x+8,y+26+ha+18+i*16,t,"start")).join("")};
+const Pk=(x,y,w,h,n,note,c)=>`<rect class="${c||"b"}" x="${x}" y="${y-12}" width="70" height="12"/>`+R(x,y,w,h,"",c||"b",0)+Tx(x+w/2,y+26,"<tspan font-weight=\"700\">"+n+"</tspan>")+Tx(x+w/2,y+44,note,"middle",1);
+const DG={};
+DG.usecase=SV(640,330,
+R(130,8,380,314,"","dash",4)+Tx(320,26,"Pathao app","middle",1)+Act(60,120,"Rider")+Act(580,120,"Driver")+
+El(240,70,78,24,"Request ride")+El(240,140,78,24,"Cancel ride")+El(240,210,78,24,"Pay for ride")+El(240,280,78,24,"Rate trip")+El(410,70,78,24,"Accept ride")+El(410,140,78,24,"Set pickup / drop-off")+
+Ln(80,130,164,74)+Ln(80,134,164,140)+Ln(80,140,164,206)+Ln(78,146,166,272)+Ln(562,130,488,74)+
+Ln(240,116,240,94,1,"ao")+Tx(250,110,"«extend»","start",1)+Ln(300,88,352,124,1,"ao")+Tx(345,98,"«include»","start",1));
+DG.class=SV(700,250,
+CB(10,30,115,"Customer",["name","email"],["placeOrder()"])+CB(190,30,120,"Order",["orderId","date","total"],["confirm()"])+CB(375,30,120,"OrderItem",["quantity","price"],["subtotal()"])+CB(560,30,125,"Product",["title","price"],["inStock()"])+CB(560,160,125,"Seller",["shopName"],["listProduct()"])+
+Ln(125,70,190,70)+Tx(131,64,"1","start")+Tx(184,64,"*","end")+Tx(157,88,"places","middle",1)+
+Ln(330,70,375,70)+`<polygon class="k" points="310,70 320,64 330,70 320,76"/>`+Tx(322,92,"1","middle")+Tx(369,64,"1..*","end")+Tx(352,56,"has","middle",1)+
+Ln(495,70,560,70)+Tx(501,64,"*","start")+Tx(554,64,"1","end")+Tx(527,88,"refers to","middle",1)+
+Ln(622,128,622,160)+Tx(630,142,"1","start")+Tx(630,156,"*","start")+Tx(660,110,"","start"));
+DG.sequence=SV(640,420,
+[70,230,400,560].map((x,i)=>R(x-55,8,110,28,["App","TransferService","Wallet","Notifier"][i])+Ln(x,36,x,408,1)).join("")+
+Ln(70,70,230,70,0,"ar")+Tx(150,64,"sendMoney(to, amount)","middle",1)+Ln(230,100,400,100,0,"ar")+Tx(315,94,"getBalance()","middle",1)+Ln(400,125,230,125,1,"ar")+Tx(315,119,"balance","middle",1)+
+R(36,148,574,214,"","dash",4)+R(36,148,40,18,"alt","b",0)+Tx(86,162,"[balance ≥ amount]","start",1)+
+Ln(230,195,400,195,0,"ar")+Tx(315,189,"debit(sender)","middle",1)+Ln(230,225,400,225,0,"ar")+Tx(315,219,"credit(receiver)","middle",1)+Ln(36,262,610,262,1)+Tx(86,278,"[else]","start",1)+Ln(230,300,70,300,0,"ar")+Tx(150,294,"showError()","middle",1)+
+Ln(230,388,560,388,0,"ar")+Tx(395,382,"notify(sender, receiver)","middle",1));
+DG.state=SV(820,240,
+Dot(30,70)+Ln(39,70,60,70,0,"ar")+R(60,50,96,40,"Placed","b",18)+R(212,50,96,40,"Accepted","b",18)+R(364,50,96,40,"Preparing","b",18)+R(516,50,96,40,"OutForDelivery","b",18)+R(668,50,96,40,"Delivered","b",18)+
+Ln(156,70,212,70,0,"ar")+Tx(184,62,"accept","middle",1)+Ln(308,70,364,70,0,"ar")+Tx(336,62,"prepare","middle",1)+Ln(460,70,516,70,0,"ar")+Tx(488,62,"pick up","middle",1)+Ln(612,70,668,70,0,"ar")+Tx(640,62,"deliver","middle",1)+Ln(764,70,790,70,0,"ar")+Dot(800,70,1)+
+R(110,170,110,40,"Cancelled","b",18)+Ln(108,90,140,170,0,"ar")+Ln(260,90,200,170,0,"ar")+Tx(270,135,"cancel [before preparing]","start",1)+Ln(220,190,250,190,0,"ar")+Dot(260,190,1));
+DG.activity=SV(520,590,
+Dot(200,16)+Ln(200,24,200,40,0,"ar")+R(120,40,160,32,"Search route and date")+Ln(200,72,200,100,0,"ar")+R(120,100,160,32,"Choose a seat")+Ln(200,132,200,160,0,"ar")+R(120,160,160,32,"Enter passenger details")+Ln(200,192,200,220,0,"ar")+R(120,220,160,32,"Pay")+Ln(200,252,200,275,0,"ar")+
+`<polygon class="b" points="200,275 250,310 200,345 150,310"/>`+Tx(200,314,"paid?","middle",1)+Ln(250,310,330,310,0,"ar")+Tx(290,302,"[no]","middle",1)+R(330,294,140,32,"Show error")+Ln(400,326,400,358,0,"ar")+Dot(400,370,1)+
+Ln(200,345,200,368,0,"ar")+Tx(210,362,"[yes]","start",1)+R(120,368,160,32,"Issue ticket")+Ln(200,400,200,428,0,"ar")+`<rect class="k" x="80" y="428" width="240" height="6"/>`+Tx(332,436,"fork","start",1)+
+Ln(135,434,135,458,0,"ar")+Ln(265,434,265,458,0,"ar")+R(75,458,120,32,"Send SMS")+R(205,458,120,32,"Send email")+Ln(135,490,135,518,0,"ar")+Ln(265,490,265,518,0,"ar")+`<rect class="k" x="80" y="518" width="240" height="6"/>`+Tx(332,526,"join","start",1)+Ln(200,524,200,556,0,"ar")+Dot(200,568,1));
+DG.package=SV(620,340,
+Pk(200,40,220,60,"Storefront","app and website")+Pk(200,150,220,60,"Order Services","cart, checkout, tracking")+Pk(40,260,200,60,"Inventory","stock of products")+Pk(380,260,200,60,"Payment Gateway","«external»","m")+
+Ln(310,100,310,150,1,"ao")+Tx(322,130,"uses","start",1)+Ln(260,210,150,260,1,"ao")+Tx(190,232,"uses","middle",1)+Ln(360,210,470,260,1,"ao")+Tx(440,232,"uses","middle",1));
+const TB=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const OL=a=>"<ol>"+a.map(x=>`<li>${x}</li>`).join("")+"</ol>";
+const NH=["Element","Symbol","Meaning"];
+const EX={
+usecase:[["Background and purpose",`<p>UML (Unified Modeling Language) is the standard notation for drawing software models. The use case idea came from Ivar Jacobson and became part of UML. A use case diagram is usually the first diagram of a project. It lets developers and customers agree on <b>who</b> will use the system and <b>what</b> they want from it, without any technical detail.</p><p>The same use cases are later used to plan the work, design the interactions, and write test cases.</p>`],
+["Notation at a glance",TB(NH,[["Actor","Stick figure","A person or outside system that uses the software"],["Use case","Ellipse","One goal the actor wants to reach"],["System boundary","Rectangle","Separates inside from outside"],["Association","Solid line","Actor takes part in a use case"],["«include»","Dashed arrow to the included case","A step that is always part of the main case"],["«extend»","Dashed arrow to the base case","An optional or exceptional branch"],["Generalization","Hollow triangle arrow","A specific actor or use case inherits from a general one"]])],
+["How to draw one, step by step",OL(["List the actors: users and outside systems.","For each actor, write its goals as short verb phrases, such as Request ride.","Draw the system boundary and place the use cases inside it.","Place the actors outside and connect each one to its use cases.","Move shared steps into «include» and optional steps into «extend».","Review the diagram with the customer."])],
+["Common mistakes and exam tips",ul(["Naming use cases as technical actions (Insert row) instead of user goals.","Drawing actors inside the boundary.","Mixing up the two arrows: include is always, extend is sometimes.","Making too many tiny use cases.","Exam tip: label every arrow with «include» or «extend» and give one example."])]],
+class:[["Background and purpose",`<p>The class diagram is the most widely used UML diagram. It shows the static structure of a system: which classes exist, what data (attributes) and behaviour (operations) they have, and how they are related. It maps almost directly to code, so it is the bridge between design and programming.</p>`],
+["Notation at a glance",TB(NH,[["Class","Box with 3 compartments","Name, attributes, operations"],["Visibility","+  -  #","public, private, protected"],["Association","Line","Objects know each other"],["Multiplicity","1, 0..1, *, 1..*","How many objects at each end"],["Aggregation","Hollow diamond","Whole and parts; parts can live alone"],["Composition","Filled diamond","Parts die with the whole"],["Generalization","Hollow triangle","Inheritance (is-a)"],["Dependency","Dashed arrow","One class temporarily uses another"]])],
+["How to draw one, step by step",OL(["Find candidate classes from the nouns in the requirements.","Remove duplicates, vague words, and nouns that are only attributes.","Add attributes and operations to each class.","Connect classes with associations and add multiplicity.","Look for whole-part (aggregation, composition) and inheritance.","Check with the use cases that every goal can be reached."])],
+["Common mistakes and exam tips",ul(["Forgetting multiplicity on associations.","Using inheritance for a has-a relation. Use association instead.","Mixing up aggregation and composition.","Making a class for every noun, or an attribute that is really another class.","Exam tip: draw all three compartments and write multiplicities at both ends."])]],
+sequence:[["Background and purpose",`<p>A sequence diagram shows how objects work together over time to complete one use case. It is an interaction diagram: time runs from top to bottom, and the horizontal arrows are messages. It answers “who calls whom, and in what order?”, which a class diagram cannot show.</p>`],
+["Notation at a glance",TB(NH,[["Lifeline","Box with a dashed vertical line","One object over time"],["Message","Solid arrow","A method call"],["Return","Dashed arrow","The result coming back"],["Activation bar","Thin rectangle","The object is running a method"],["Self message","Arrow back to the same lifeline","A method calling its own method"],["Fragment","Box with a tag","opt, alt, loop"],["Guard","[condition]","Condition for a fragment or branch"]])],
+["How to draw one, step by step",OL(["Pick one use case, or one scenario of it.","List the objects involved and draw their lifelines, actor first on the left.","Draw the first message from the actor.","Add each next message in time order, top to bottom.","Add return messages where the result matters.","Wrap optional, alternative, and repeated parts in opt, alt, and loop.","Check that every message is an operation in the class diagram."])],
+["Common mistakes and exam tips",ul(["Arrows that point the wrong way.","Messages that no class can receive.","Too many objects in one diagram.","Missing guards in alt and opt.","Exam tip: alt is if/else, opt is if only, loop is repetition. Always write the guard."])]],
+state:[["Background and purpose",`<p>A state diagram (state machine diagram) describes the life of a single object. At any moment the object is in one state, and an event can move it to another state. It is most useful when behaviour depends on history, as with an order, an account, a door, or a traffic light.</p>`],
+["Notation at a glance",TB(NH,[["State","Rounded rectangle","A condition the object stays in for a while"],["Initial state","Filled circle","Where the life begins"],["Final state","Circle with a ring","Where the life ends"],["Transition","Arrow","Move from one state to another"],["Label","trigger [guard] / action","Event, condition, effect"],["Internal activity","entry / do / exit","Behaviour inside a state"],["Composite state","State with sub-states","Groups related states"]])],
+["How to draw one, step by step",OL(["Choose one object with interesting behaviour.","List its states with nouns or adjectives, such as Pending or Paid.","Mark the initial and final states.","List the events and draw a transition for each.","Add guards where the same event can lead to different states.","Check that every state can be left and every event is handled."])],
+["Common mistakes and exam tips",ul(["Mixing states of different objects.","Naming states as actions (Paying) instead of conditions (Paid).","Forgetting the initial state.","Transitions without a trigger.","Exam tip: write transition labels as trigger [guard] / action."])]],
+activity:[["Background and purpose",`<p>An activity diagram shows the flow of a process. It is like a flow chart with extra power: it can show parallel work and who is responsible for each step. It models workflows, business rules, and algorithms, for a whole system or for one use case.</p>`],
+["Notation at a glance",TB(NH,[["Initial node","Filled circle","Start"],["Action","Rounded rectangle","One step"],["Control flow","Arrow","Order of steps"],["Decision / merge","Diamond with [guards]","Choose a path, or join paths"],["Fork / join","Thick bar","Start parallel flows, or wait for them"],["Swimlane","Vertical or horizontal strip","Who performs the steps"],["Final node","Circle with a ring","End"]])],
+["How to draw one, step by step",OL(["Decide the process and where it starts and ends.","List the actions in order.","Find the decisions and write a guard on every outgoing arrow.","Find steps that can happen at the same time and use fork and join.","Add swimlanes if different people or classes do different steps.","Check that every path reaches an end."])],
+["Common mistakes and exam tips",ul(["Guards that overlap or miss a case.","A fork without a matching join.","Too much detail in one diagram.","Exam tip: put [guards] on every decision arrow, and pair every fork with a join."])]],
+package:[["Background and purpose",`<p>A package diagram groups related classes into packages and shows how the packages depend on each other. It gives the big picture of the architecture, so a large system stays understandable. It also helps control change: if package B changes, every package that depends on B may be affected.</p>`],
+["Notation at a glance",TB(NH,[["Package","Folder shape","A group of classes or other packages"],["Dependency","Dashed arrow A → B","A uses B"],["Nested package","Package inside a package","Sub-grouping"],["«import» / «access»","Dependency with a label","A uses the public elements of B"],["Stereotype","«layer», «external»","Extra meaning for a package"]])],
+["How to draw one, step by step",OL(["List the classes and find the ones that belong together.","Create a package for each group and give it a clear name.","Draw a dependency arrow from the package that uses to the package that is used.","Remove cycles. If A depends on B and B on A, redesign.","Check that dependencies point towards stable, general packages."])],
+["Common mistakes and exam tips",ul(["Circular dependencies.","Arrows drawn in the wrong direction.","One giant package that holds everything.","Grouping by class type instead of by purpose.","Exam tip: a dependency is a dashed arrow that points to the package being used."])]]
+};
+
+{const K=["class","usecase","package","sequence"],K2=K.map(id=>D.find(d=>d.id===id));D.length=0;K2.forEach(d=>D.push(d))}
+const DN={},DT={};
+DN.usecase=SV(640,300,R(130,8,380,284,"","dash",4)+Tx(320,26,"ATM","middle",1)+Act(60,110,"Customer")+El(250,80,80,24,"Withdraw cash")+El(250,200,80,24,"Verify PIN")+El(445,80,56,24,"Print receipt")+Ln(78,120,170,82)+Ln(250,104,250,176,1,"ao")+Tx(260,145,"«include»","start",1)+Ln(389,80,330,80,1,"ao")+Tx(360,70,"«extend»","middle",1)+Tx(142,272,"include = always · extend = sometimes","start",1));
+const RW=(y,n,sym)=>Tx(10,y+22,n,"start")+R(200,y,70,34,"A")+R(430,y,70,34,"B")+sym;
+DN.class=SV(640,300,
+RW(10,"Association",Ln(270,27,430,27)+Tx(276,22,"1","start")+Tx(424,22,"*","end"))+
+RW(70,"Aggregation",`<polygon class="b" points="270,87 282,79 294,87 282,95"/>`+Ln(294,87,430,87))+
+RW(130,"Composition",`<polygon class="k" points="270,147 282,139 294,147 282,155"/>`+Ln(294,147,430,147))+
+RW(190,"Generalization (B is-a A)",`<polygon class="b" points="270,207 286,199 286,215"/>`+Ln(286,207,430,207))+
+RW(250,"Dependency (B uses A)",Ln(430,267,270,267,1,"ao")));
+DN.sequence=SV(560,300,[90,280,470].map((x,i)=>R(x-55,8,110,28,["User","App","Server"][i])+Ln(x,36,x,290,1)).join("")+Ln(90,70,280,70,0,"ar")+Tx(185,64,"login(id, pwd)","middle",1)+Ln(280,100,470,100,0,"ar")+Tx(375,94,"verify(id, pwd)","middle",1)+Ln(470,125,280,125,1,"ar")+Tx(375,119,"result","middle",1)+R(36,150,500,100,"","dash",4)+R(36,150,40,18,"opt","b",0)+Tx(86,164,"[result = fail]","start",1)+Ln(280,215,90,215,0,"ar")+Tx(185,209,"showError()","middle",1));
+DN.state=SV(560,220,Dot(30,60)+Ln(39,60,70,60,0,"ar")+R(70,40,100,40,"Red","b",18)+R(230,40,100,40,"Green","b",18)+R(390,40,100,40,"Yellow","b",18)+Ln(170,60,230,60,0,"ar")+Tx(200,52,"timer 30s","middle",1)+Ln(330,60,390,60,0,"ar")+Tx(360,52,"timer 5s","middle",1)+Ln(440,80,440,150)+Ln(440,150,120,150)+Ln(120,150,120,82,0,"ar")+Tx(280,168,"timer 25s","middle",1)+Tx(10,205,"Inside a state: entry / lamp on · exit / lamp off","start",1));
+DN.activity=SV(520,330,R(10,8,240,312,"","dash",4)+R(270,8,240,312,"","dash",4)+Tx(130,24,"Student","middle",1)+Tx(390,24,"System","middle",1)+Dot(130,46)+Ln(130,54,130,70,0,"ar")+R(60,70,140,32,"Select course")+Ln(200,86,330,86,0,"ar")+R(330,70,140,32,"Check seats")+Ln(400,102,400,130,0,"ar")+`<polygon class="b" points="400,130 440,160 400,190 360,160"/>`+Tx(400,164,"seat?","middle",1)+Ln(360,160,200,160,0,"ar")+Tx(280,152,"[full]","middle",1)+R(60,144,140,32,"Choose another")+Ln(130,144,130,102,0,"ar")+Ln(400,190,400,220,0,"ar")+Tx(410,208,"[free]","start",1)+R(330,220,140,32,"Confirm enrolment")+Ln(330,236,200,236,0,"ar")+R(60,220,140,32,"Receive timetable")+Ln(130,252,130,280,0,"ar")+Dot(130,292,1));
+DN.package=SV(520,330,Pk(130,40,260,56,"Presentation layer","screens, controllers")+Pk(130,140,260,56,"Business layer","rules, services")+Pk(130,240,260,56,"Data layer","database access")+Ln(260,96,260,140,1,"ao")+Tx(272,122,"uses","start",1)+Ln(260,196,260,240,1,"ao")+Tx(272,222,"uses","start",1)+Tx(10,322,"A layer depends only on the layer below it.","start",1));
+const NC={usecase:"Actor, use case, boundary, and the two dashed arrows. Withdraw cash always needs Verify PIN (include). Print receipt is optional (extend).",class:"The five relationships. Read the symbol at the end of the line: hollow diamond, filled diamond, hollow triangle, or dashed arrow.",sequence:"A small login scenario: lifelines, messages, a dashed return, and an opt fragment with a guard.",state:"A traffic light: initial state, three states, transitions labelled with a timer event, and the loop back to Red.",activity:"Course registration with two swimlanes: a decision with guards, and a loop back to an earlier step.",package:"A layered architecture: three packages, with dashed dependency arrows that point to the layer being used."};
+D.forEach(d=>DT[d.id]=[["Notation sheet",DN[d.id],NC[d.id]],["Worked example: "+d.ref.title,DG[d.id],d.ref.note.replace("Why this diagram: ","")]]);
+const EXM={
+usecase:{req:"A ride-hailing app lets a rider request a ride. A driver accepts it. After the trip the rider pays and gives a rating. A rider may cancel before pickup. Every request needs a pickup and a drop-off point.",st:[["Step 1: Find the actors","Rider and Driver are the people outside the app who use it."],["Step 2: Find the goals","Request ride, Accept ride, Pay for ride, Rate trip, Cancel ride."],["Step 3: Draw the boundary and connect","Put the goals in a box called Pathao app. Connect Rider to Request, Cancel, Pay, and Rate. Connect Driver to Accept."],["Step 4: Add include and extend","Setting pickup and drop-off is needed every time, so Request ride «include» it. Cancel ride happens only sometimes, so it «extend»s Request ride."],["Step 5: Review","Every actor has at least one goal, and every goal belongs to an actor."]]},
+class:{req:"An online shop has customers who place orders. An order contains items, and each item is for one product. Sellers offer products.",st:[["Step 1: Nouns to candidate classes","customer, order, item, product, seller, name, email, date, total, quantity, price. Classes: Customer, Order, OrderItem, Product, Seller. Attributes, not classes: name, email, date, total, quantity, price."],["Step 2: Attributes and operations","Order gets orderId, date, total. The verbs place order, confirm, and list product become Customer.placeOrder(), Order.confirm(), and Seller.listProduct()."],["Step 3: Relationships","A customer places many orders: 1 to *. An order is made of items that belong to that order only: composition, 1 to 1..*. Each item refers to one product: * to 1. A seller offers many products: 1 to *."],["Step 4: Review","Every noun is placed, every verb is an operation, and every association has multiplicity at both ends."]]},
+sequence:{req:"A user sends money from a wallet app. The transfer service checks the sender’s balance. If it is enough, the amount is taken from the sender and added to the receiver. Otherwise an error is shown. Both people are notified.",st:[["Step 1: Lifelines","App, TransferService, Wallet, Notifier, placed left to right in the order they are first used."],["Step 2: First message","The app sends sendMoney(to, amount) to TransferService."],["Step 3: Next messages in time order","TransferService asks the Wallet for getBalance(), and the balance comes back as a dashed return."],["Step 4: Alternatives","An alt fragment: [balance ≥ amount] debit then credit. [else] showError() back to the app."],["Step 5: Check against the class diagram","Each message must be an operation of the receiving class. Add notify() after the fragment."]]},
+state:{req:"A food order is placed by the customer. The restaurant accepts it and prepares it. A rider picks it up and delivers it. The customer may cancel only before preparing starts.",st:[["Step 1: States","Placed, Accepted, Preparing, OutForDelivery, Delivered, Cancelled."],["Step 2: Start and end","Start when the customer confirms. Delivered and Cancelled are final states."],["Step 3: Transitions","accept, prepare, pick up, and deliver move the order forward. Each arrow carries its trigger as a label."],["Step 4: Guard","cancel [before preparing] leaves from Placed and Accepted only. There is no cancel after Preparing."],["Step 5: Review","Every state can be left, except the final ones."]]},
+activity:{req:"To book a bus ticket, the passenger searches a route and date, chooses a seat, enters details, and pays. If payment works, the ticket is issued and sent by SMS and email at the same time. Otherwise an error is shown.",st:[["Step 1: Start and end","Start at the search. End after the ticket is sent, or after the error."],["Step 2: Actions in order","Search route and date, Choose a seat, Enter passenger details, Pay."],["Step 3: The decision","A diamond after Pay with two guards: [paid] and [not paid]."],["Step 4: Parallel work","After Issue ticket, a fork starts Send SMS and Send email together. A join waits for both."],["Step 5: Review","Every path reaches an end, and the fork has a matching join."]]},
+package:{req:"An online grocery has a customer app and website, cart and checkout, stock records, and an outside payment service.",st:[["Step 1: Group the classes","Storefront (screens), Order Services (cart, checkout, tracking), Inventory (stock), Payment Gateway (outside)."],["Step 2: Draw dependencies","Storefront uses Order Services. Order Services uses Inventory and Payment Gateway. Each is a dashed arrow."],["Step 3: Check direction","Arrows go from the package that uses to the package that is used."],["Step 4: Check for cycles","Inventory must not depend back on Order Services. If it did, the design would need a change."]]}
+};
+
+DG.class=SV(760,480,
+CB(280,10,200,"User",["# name : String","# email : String"],["+ login() : boolean"])+`<polygon class="b" points="380,104 370,122 390,122"/>`+Ln(380,122,380,150)+Ln(135,150,625,150)+Ln(135,150,135,190)+Ln(625,150,625,190)+
+CB(40,190,190,"Customer",["- customerId : int","- address : String"],["+ placeOrder(items) : Order","+ cancel(o : Order) : void"])+
+CB(530,190,190,"Seller",["- sellerId : int","- shopName : String"],["+ listProduct(p : Product)","+ updateStock(p, n : int)"])+
+CB(40,360,190,"Order",["- orderId : int","- date : Date","- total : double"],["+ confirm() : void"])+
+CB(300,360,170,"OrderItem",["- quantity : int","- price : double"],["+ subtotal() : double"])+
+CB(530,360,190,"Product",["- sku : String","- title : String","- price : double"],["+ inStock() : boolean"])+
+Ln(135,300,135,360)+Tx(143,320,"1","start")+Tx(143,352,"0..*","start")+Tx(172,338,"places","start",1)+
+Ln(254,400,300,400)+`<polygon class="k" points="230,400 242,393 254,400 242,407"/>`+Tx(236,420,"1","start")+Tx(294,392,"1..*","end")+
+Ln(470,400,530,400)+Tx(476,392,"*","start")+Tx(524,392,"1","end")+Tx(500,420,"refers to","middle",1)+
+Ln(625,300,625,360)+Tx(633,320,"1","start")+Tx(633,352,"0..*","start")+Tx(662,338,"offers","start",1));
+DG.usecase=SV(720,410,
+R(170,8,380,394,"","dash",4)+Tx(360,28,"<tspan font-weight=\"700\">Pathao app</tspan>")+Act(70,170,"Rider")+Act(650,170,"Driver")+
+El(275,80,76,26,"Request ride")+El(275,170,76,26,"Cancel ride")+El(275,260,76,26,"Pay for ride")+El(275,350,76,26,"Rate trip")+El(445,125,76,26,"Set pickup / drop-off")+El(445,215,76,26,"Accept ride")+
+Ln(86,189,199,80)+Ln(86,189,199,170)+Ln(86,189,199,260)+Ln(86,189,199,350)+Ln(634,189,521,215)+
+Ln(275,144,275,106,1,"ao")+Tx(285,128,"«extend»","start",1)+Ln(343,98,376,114,1,"ao")+Tx(400,106,"«include»","start",1));
+DG.package=SV(760,380,
+Pk(40,40,260,70,"storefront.ui","Screens, Controllers")+Pk(40,160,260,70,"order","Cart, OrderService")+Pk(40,280,260,70,"inventory","StockService, StockRepository")+Pk(420,160,260,70,"model","Product, Order, Customer")+Pk(420,280,260,70,"gateway","«external» PaymentAPI","dash")+
+Ln(170,110,170,160,1,"ao")+Ln(300,95,480,160,1,"ao")+Ln(170,230,170,280,1,"ao")+Ln(300,195,420,195,1,"ao")+Ln(300,225,430,282,1,"ao"));
+DG.sequence=SV(730,470,
+[[90,"u : User"],[270,":WalletApp"],[460,":TransferService"],[640,":Wallet"]].map(a=>R(a[0]-60,8,120,30,a[1],"b",0)+Ln(a[0],38,a[0],455,1)).join("")+
+R(264,80,12,350,"","b",0)+R(454,115,12,275,"","b",0)+R(634,150,12,22,"","b",0)+R(634,235,12,50,"","b",0)+
+Ln(90,80,264,80,0,"ar")+Tx(177,74,"1: sendMoney(to, amt)","middle",1)+Ln(276,115,454,115,0,"ar")+Tx(365,109,"2: transfer(from, to, amt)","middle",1)+Ln(466,150,634,150,0,"ar")+Tx(550,144,"3: getBalance(from)","middle",1)+Ln(634,172,466,172,1,"ar")+Tx(550,166,"4: balance","middle",1)+
+R(236,192,454,150,"","dash",4)+R(236,192,40,18,"alt","m",0)+Tx(284,206,"[balance ≥ amt]","start",1)+Ln(466,235,634,235,0,"ar")+Tx(550,229,"5: debit(from, amt)","middle",1)+Ln(466,270,634,270,0,"ar")+Tx(550,264,"6: credit(to, amt)","middle",1)+Ln(236,295,690,295,1)+Tx(244,311,"[else]","start",1)+Ln(454,325,276,325,1,"ar")+Tx(365,319,"7: InsufficientBalance","middle",1)+
+Ln(454,385,276,385,1,"ar")+Tx(365,379,"8: receipt","middle",1)+Ln(264,425,90,425,1,"ar")+Tx(177,419,"9: show confirmation","middle",1));
+{const P=D.find(d=>d.id==="package"),Q=D.find(d=>d.id==="sequence"),C=D.find(d=>d.id==="class");
+P.ref.items=["storefront.ui holds the screens and controllers the customer sees.","order holds the cart and OrderService.","inventory holds stock services and repositories.","model holds the shared classes: Product, Order, Customer.","gateway is an outside package (dashed). Dependencies: ui uses order and model. order uses inventory, model, and gateway."];
+Q.ref.items=["The user sends sendMoney(to, amt) to the app, and the app sends transfer(from, to, amt) to TransferService.","TransferService asks the Wallet for getBalance(from), and the balance comes back as a dashed return.","alt [balance ≥ amt]: debit the sender, then credit the receiver. [else]: return InsufficientBalance.","A receipt returns to the app, and the app shows a confirmation to the user."];
+C.ref.items=["Customer and Seller are both users, so they inherit User.","A customer places many orders (1 to 0..*).","An order is made of order items. It is a composition: an item belongs to one order only.","Each order item refers to one product, and a seller offers many products."];
+EXM.class.st[0][1]="user, customer, seller, order, item, product, name, email, date, total, quantity, price. Classes: User, Customer, Seller, Order, OrderItem, Product. Attributes, not classes: name, email, date, total, quantity, price.";
+EXM.class.st[2][1]="Customer and Seller are both users, so they inherit User. A customer places many orders: 1 to 0..*. An order is made of items that belong to that order only: composition, 1 to 1..*. Each item refers to one product: * to 1. A seller offers many products: 1 to 0..*.";
+EXM.sequence.st[0][1]="u : User, :WalletApp, :TransferService, :Wallet, placed left to right in the order they are first used.";
+EXM.sequence.st[3][1]="An alt fragment: [balance ≥ amt] debit, then credit. [else] InsufficientBalance goes back to the app.";
+EXM.sequence.st[4][1]="Each message must be an operation of the receiving class. Add activation bars where a method is running, and number the messages in order.";
+EXM.package.st[0][1]="storefront.ui (screens), order (cart, OrderService), inventory (stock), model (shared classes), gateway (outside payment service).";
+EXM.package.st[1][1]="ui uses order and model. order uses inventory, model, and gateway. Each is a dashed arrow.";
+EXM.package.st[3][1]="No package may depend back on the one that uses it. If inventory depended on order, the design would need a change.";}
+
+D.forEach(d=>DT[d.id][1]=["Worked example: "+d.ref.title,DG[d.id],d.ref.note.replace("Why this diagram: ","")]);
+const Bx=(x,y,w,n,cs)=>{let o=y+26,h=R(x,y,w,26,"<tspan font-weight=\"700\">"+n+"</tspan>","b",0);cs.forEach(c=>{const hh=c.length*16+10;h+=R(x,o,w,hh,"","b",0)+c.map((t,i)=>Tx(x+8,o+18+i*16,t,"start")).join("");o+=hh});return h};
+const GU=SV(720,360,
+R(190,20,260,290,"","l",4)+Tx(320,44,"<tspan font-weight=\"700\">Mail order system</tspan>")+
+Act(70,150,"Customer")+El(270,85,60,22,"PlaceOrder")+El(270,150,60,22,"CancelOrder")+El(270,215,60,22,"CheckOrderStatus")+El(270,280,60,22,"SendCatalog")+El(395,170,50,22,"ShipProduct")+
+Ln(86,169,210,85)+Ln(86,169,210,150)+Ln(86,169,210,215)+Ln(86,169,210,280)+
+Act(600,60,"Shipping Company")+Act(600,230,"Dispatcher")+Ln(445,170,584,79)+Ln(445,170,584,249)+
+Tx(500,28,"system name","start",1)+Ln(496,25,385,38,1)+Tx(490,322,"system boundary","start",1)+Ln(486,318,450,296,1)+Tx(10,60,"communication","start",1)+Tx(10,74,"relationship","start",1)+Ln(60,80,140,126,1)+Tx(70,246,"actor","middle",1)+Tx(430,345,"use case","start",1)+Ln(426,341,325,292,1));
+const GP=SV(660,420,
+Pk(40,40,200,64,"AddressBookView","«subsystem»")+Pk(40,170,200,64,"AddressBookControl","«subsystem»")+Pk(40,300,200,64,"AddressBookModel","«subsystem»")+
+Ln(110,104,110,170,1,"ao")+Ln(170,170,170,104,1,"ao")+Ln(140,234,140,300,1,"ao")+Ln(240,70,330,70,1)+Ln(330,70,330,332,1)+Ln(330,332,240,332,1,"ao")+
+Tx(370,120,"A package groups related","start")+Tx(370,138,"elements: classes and other packages.","start")+Tx(370,184,"A dependency from A to B means","start")+Tx(370,202,"that A relies on what B provides.","start")+Tx(370,248,"So a change in B may affect A.","start"));
+const GC1=SV(780,230,
+Bx(10,40,120,"Rectangle",[])+Bx(150,40,120,"Rectangle",[["getArea()","resize()"]])+Bx(290,40,120,"Rectangle",[["height","width"]])+Bx(430,40,120,"Rectangle",[["height","width"],["getArea()","resize()"]])+Bx(570,40,190,"Rectangle",[["- height : int","- width : int"],["+ getArea() : int","+ resize(h, w : int) : void"]])+
+Tx(70,185,"name only","middle",1)+Tx(210,185,"+ operations","middle",1)+Tx(350,185,"+ attributes","middle",1)+Tx(490,185,"both","middle",1)+Tx(665,185,"+ visibility and types","middle",1)+
+Tx(10,215,"operationName(parameterName : parameterType …) : returnType","start"));
+const GC2=SV(800,190,
+Bx(10,50,140,"Course",[["getPrerequisite()"]])+Bx(220,50,170,"CourseSection",[["requestToRegister()","addToRegistrationList()"]])+Bx(460,50,110,"Registration",[])+Bx(640,50,140,"Student",[["addToSchedule()","hasPassedCourse()"]])+
+Ln(150,63,220,63)+Tx(156,57,"1","start")+Tx(214,57,"*","end")+Ln(390,63,460,63)+Tx(396,57,"1","start")+Tx(454,57,"*","end")+Ln(570,63,640,63)+Tx(576,57,"*","start")+Tx(634,57,"1","end")+
+Tx(10,170,"A class diagram does not show how the objects collaborate to realise a use case.","start"));
+DT.usecase.unshift(["Mail order system (redrawn from the course textbook)",GU,"The Customer is linked to PlaceOrder, CancelOrder, CheckOrderStatus, and SendCatalog. ShipProduct is linked to the Shipping Company and the Dispatcher. The box is the system boundary, and each ellipse is one use case."]);
+DT.package.unshift(["Packages and dependencies (redrawn from the course slides)",GP,"AddressBookView depends on AddressBookControl and on AddressBookModel, and AddressBookControl depends on AddressBookModel. A dependency from A to B means A relies on B, so a change in B may affect A."]);
+DT.class.unshift(["Classes: from the name to full notation (redrawn from the course slides)",GC1,"A class box can show only the name, then add operations, attributes, or both, and finally visibility and types. Operation syntax: operationName(parameterName : parameterType …) : returnType."],["Associations and multiplicity (redrawn from the course slides)",GC2,"Course, CourseSection, Registration, and Student are linked with multiplicities (1 and *). A class diagram does not show how the objects collaborate to realise a use case. A sequence diagram does."]);
+const TABS=[["theory","📘 Theory"],["diagram","📐 Diagram"],["example","✏️ Example"]];
+let cur=0,tab="theory";
+const $=s=>document.querySelector(s);
+const acc=(t,b,o)=>`<details${o?" open":""}><summary>${t}</summary><div class="body">${b}</div></details>`;
+function render(){
+ const d=D[cur],m=META[d.id];
+ $("#nav").innerHTML=D.map((x,i)=>`<button role="tab" data-i="${i}" aria-current="${i===cur}">${x.name}<sup>0${i+1}</sup></button>`).join("");
+ $("#tabs").innerHTML=TABS.map(x=>`<button role="tab" data-t="${x[0]}" aria-selected="${x[0]===tab}">${x[1]}</button>`).join("");
+ $("#hero").innerHTML=`<h2>${d.name} Diagram</h2><p>${m.tag}</p><div class="g" aria-hidden="true">${m.g}</div>`;
+ $("#pills").innerHTML=m.pills.map((p,i)=>`<span class="pill p${i}">${p}</span>`).join("");
+ let h="";
+ if(tab==="theory"){const e=EX[d.id];h=acc(`1. What is a ${d.name.toLowerCase()} diagram?`,`<p>${d.concept.what}</p><p><b>When to use it:</b> ${d.concept.when}</p>`,1)+acc("2. Background and purpose",e[0][1])+acc("3. Main parts",ul(d.concept.parts))+acc("4. Notation at a glance",e[1][1])+acc("5. How to draw one, step by step",e[2][1])+acc("6. Good practice and common mistakes",e[3][1])}
+ else if(tab==="diagram"){h=DT[d.id].map((x,i)=>acc(x[0],`<div class="diagram">${x[1]}</div><p class="cap">${x[2]}</p>`,i===0)).join("")}
+ else{const x=EXM[d.id];h=`<div class="ex"><div class="req"><b>Requirement.</b> ${x.req}</div>`+x.st.map(t=>`<h4>${t[0]}</h4><p>${t[1]}</p>`).join("")+`<h4>Result</h4><p>See the Diagram tab for the finished diagram: ${d.ref.title}.</p></div>`+acc("About this case study",`<p>${d.ref.proj} is a real service in Bangladesh. This diagram is an educational model of how it works from a user’s point of view. It is not ${d.ref.proj}’s own design document.</p>`)}
+ $("#view").innerHTML=h;
+ try{history.replaceState(null,"","#"+d.id+"-"+tab)}catch(e){}
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;render()}};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;render()}};
+(function(){const m=location.hash.slice(1).split("-");const i=D.findIndex(d=>d.id===m[0]);if(i>=0)cur=i;if(TABS.some(x=>x[0]===m[1]))tab=m[1]})();
+render();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@
 
 ---
 
-UML Diagram Website Link : https://mohammadjahidulislam.github.io/Software_Modelling/
+UML Diagram Website Link :https://mohammadjahidulislam.github.io/Software-Modelling-Studio/
 
 ## 📑 Table of Contents
 
